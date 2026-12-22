@@ -34,7 +34,10 @@ class _PlacarState extends State<Placar> {
 
             // Texto da pontuação
 
-            Text('Pontuação: '),
+            Text('Pontuação: $pontos'),
+
+            SizedBox(height: 10,),
+
             // Botão de adicionar 1 ponto
             GestureDetector(
               onTap: () {
@@ -44,18 +47,48 @@ class _PlacarState extends State<Placar> {
               },
               child: Container(
                 padding: const EdgeInsets.all(8),
-                height: 100,
-                width: 100,
-                child: Text('+1 ponto'),
+                height: 40,
+                width: 130,
+                decoration: BoxDecoration(
+                  color: Colors.orange,
+                  borderRadius: BorderRadius.circular(12)
+                ),
+                child: const Center(
+                  child: Text(
+                    'Adicionar ponto'
+                  ),
+                ),
               ),
             ),
+
+            SizedBox(height: 10,),
             
-            // Botão de adicionar 2 pontos
-
-            // Botão de adicionar 3 pontos
-
             // Botão de zerar
-
+            GestureDetector(
+              onTap: () => {
+                setState(() {
+                  pontos = 0;
+                }),
+              },
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                height: 40,
+                width: 60,
+                decoration: BoxDecoration(
+                  color: Colors.blue,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: Colors.black,
+                    width: 1,
+                  ),
+                ),
+                child: const Center(
+                  child: Text(
+                    'Zerar'
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
