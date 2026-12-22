@@ -92,7 +92,31 @@ class _PlacarState extends State<Placar> {
             SizedBox(height: 10,),
 
             // Botão de adicionar 3 pontos
-
+            GestureDetector(
+              onTap: () {
+                setState(() {
+                  pontos += 3;
+                });
+              },
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                height: 40,
+                width: 130,
+                decoration: BoxDecoration(
+                  color: Colors.green,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: Colors.black,
+                    width: 1,
+                  ),
+                ),
+                child: const Center(
+                  child: Text(
+                    'Cesta de 3'
+                  ),
+                ),
+              ),
+            ),
             SizedBox(height: 10,),
 
             // Botão de zerar
