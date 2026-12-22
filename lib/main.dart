@@ -19,6 +19,7 @@ class _PlacarState extends State<Placar> {
   // Variáveis
   int pontos = 0;
 
+  void  
 
   @override
   Widget build(BuildContext context) {
