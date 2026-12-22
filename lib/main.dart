@@ -55,14 +55,46 @@ class _PlacarState extends State<Placar> {
                 ),
                 child: const Center(
                   child: Text(
-                    'Adicionar ponto'
+                    'Lance livre',
                   ),
                 ),
               ),
             ),
 
             SizedBox(height: 10,),
-            
+
+            GestureDetector(
+              onTap: () {
+                setState(() {
+                  pontos += 2;
+                });
+              },
+              child: Container(
+                padding: const EdgeInsets.all(8),
+                height: 40,
+                width: 130,
+                decoration: BoxDecoration(
+                  color: Colors.yellow,
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(
+                    color: Colors.black,
+                    width: 1,
+                  )
+                ),
+                child: const Center(
+                  child: Text(
+                    'Cesta comum',
+                  ),
+                ),
+              ),
+            ),
+
+            SizedBox(height: 10,),
+
+            // Botão de adicionar 3 pontos
+
+            SizedBox(height: 10,),
+
             // Botão de zerar
             GestureDetector(
               onTap: () => {
