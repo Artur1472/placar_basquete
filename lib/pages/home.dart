@@ -111,8 +111,6 @@ class _ContadorState extends State<Contador> {
             // botão de zerar
             AMyButton(aMyLabel: 'Zerar', onTapMy: () {zerar(2);} , aMyColor: Colors.blue),
             ],)
-
-            
           ],
         ),
       ),
