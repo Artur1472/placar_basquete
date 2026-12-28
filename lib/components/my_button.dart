@@ -3,7 +3,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
-class MyButton extends StatelessWidget {
+class AMyButton extends StatelessWidget {
 
   final String aMyLabel;
   final void Function()? onTapMy;
@@ -28,7 +28,7 @@ class MyButton extends StatelessWidget {
           color: aMyColor,
           borderRadius: BorderRadius.circular(12)
         ),
-        child: const Center(
+        child: Center(
           child: Text(aMyLabel,
             style: const TextStyle(
               fontSize: 16,

@@ -2,7 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:app01_sem2/components/app_bar.dart';
-
+import 'package:app01_sem2/components/my_button.dart';
 import 'package:app01_sem2/components/button_theme.dart';
 
 //import 'package:app01_sem2/themes/dark_theme.dart';
@@ -25,16 +25,29 @@ class _ContadorState extends State<Contador> {
   int pontos = 0;
 
   void lanceLivre() {
-    pontos ++;
+    setState(() {
+      pontos ++;
+    });
   }
 
   void cestaComum() {
-    pontos +=2;
+    setState(() {
+      pontos +=2;
+    });
   }
 
   void cestaDe3() {
-    pontos +=3;
+    setState(() {
+      pontos +=3;
+    });
   }
+
+  void zerar() {
+    setState(() {
+      pontos = 0;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -54,112 +67,19 @@ class _ContadorState extends State<Contador> {
             SizedBox(height: 10,),
 
             // Botão de adicionar 1 ponto
-            GestureDetector(
-              onTap: () {
-                setState(() {
-                  lanceLivre();
-                });
-              },
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                height: 40,
-                width: 130,
-                decoration: BoxDecoration(
-                  color: Colors.orange,
-                  borderRadius: BorderRadius.circular(12)
-                ),
-                child: const Center(
-                  child: Text(
-                    'Lance livre',
-                  ),
-                ),
-              ),
-            ),
-
-            SizedBox(height: 10,),
-
-            GestureDetector(
-              onTap: () {
-                setState(() {
-                  cestaComum();
-                });
-              },
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                height: 40,
-                width: 130,
-                decoration: BoxDecoration(
-                  color: Colors.yellow,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: Colors.black,
-                    width: 1,
-                  )
-                ),
-                child: const Center(
-                  child: Text(
-                    'Cesta comum',
-                  ),
-                ),
-              ),
-            ),
-
+            AMyButton(aMyLabel: '1 ponto', onTapMy: lanceLivre, aMyColor: Colors.orange),
             SizedBox(height: 10),
 
             // Botão de adicionar 3 pontos
-            GestureDetector(
-              onTap: () {
-                setState(() {
-                  cestaDe3();
-                });
-              },
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                height: 40,
-                width: 130,
-                decoration: BoxDecoration(
-                  color: Colors.green,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: Colors.black,
-                    width: 1,
-                  ),
-                ),
-                child: const Center(
-                  child: Text(
-                    'Cesta de 3'
-                  ),
-                ),
-              ),
-            ),
+            AMyButton(aMyLabel: '2 pontos', onTapMy: cestaComum, aMyColor: Colors.yellow),
             SizedBox(height: 10,),
 
             // Botão de zerar
-            GestureDetector(
-              onTap: () {
-                setState(() {
-                  pontos = 0;
-                });
-              },
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                height: 40,
-                width: 60,
-                decoration: BoxDecoration(
-                  color: Colors.blue,
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: Colors.black,
-                    width: 1,
-                  ),
-                ),
-                child: const Center(
-                  child: Text(
-                    'Zerar'
-                  ),
-                ),
-              ),
-            ),
+            AMyButton(aMyLabel: '3 pontos', onTapMy: cestaDe3, aMyColor: Colors.green),
+            SizedBox(height: 10,),
+
+            // botão de zerar
+            AMyButton(aMyLabel: 'Zerar', onTapMy: zerar, aMyColor: Colors.blue),
           ],
         ),
       ),
