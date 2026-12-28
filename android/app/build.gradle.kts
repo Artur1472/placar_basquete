@@ -8,6 +8,7 @@ android {
     namespace = "com.example.app01_sem2"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
+    compileSdkVersion 35
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

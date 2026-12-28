@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:app01_sem2/components/app_bar.dart';
 import 'package:app01_sem2/components/my_button.dart';
 import 'package:app01_sem2/components/button_theme.dart';
+import 'package:app01_sem2/helpers/loc.dart';
 
 //import 'package:app01_sem2/themes/dark_theme.dart';
 //import 'package:app01_sem2/themes/light_theme.dart';
@@ -24,6 +25,33 @@ class _ContadorState extends State<Contador> {
 
   int pontosA = 0;
   int pontosB = 0;
+  String? _location;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadLocation();
+  }
+
+  Future<void> _loadLocation() async {
+    try {
+      final position = await getCurrentLocation();
+      if (!mounted) return;
+
+      setState(() {
+        _location = position == null
+            ? 'Localização não disponível'
+            : 'Localização: ${position.latitude.toStringAsFixed(5)}, '
+                '${position.longitude.toStringAsFixed(5)}';
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      setState(() {
+        _location = error.toString().replaceFirst('Exception: ', '');
+      });
+    }
+  }
 
   void aumentarPontos(int quantidade, int time) {
     setState(() {
@@ -57,6 +85,8 @@ class _ContadorState extends State<Contador> {
           mainAxisAlignment: MainAxisAlignment.center,
           
           children: [
+            Text(_location ?? 'Obtendo localização...'),
+            const SizedBox(height: 15),
             
             //Time A
             Column(children: [
