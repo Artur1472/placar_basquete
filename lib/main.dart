@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:app01_sem2/pages/home2.dart';
+import 'package:app01_sem2/pages/home.dart';
 import 'package:app01_sem2/themes/dark_theme.dart';
 import 'package:app01_sem2/themes/light_theme.dart';
 
