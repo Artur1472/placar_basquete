@@ -24,21 +24,9 @@ class _ContadorState extends State<Contador> {
 
   int pontos = 0;
 
-  void lanceLivre() {
+  void aumentarPontos(int quantidade) {
     setState(() {
-      pontos ++;
-    });
-  }
-
-  void cestaComum() {
-    setState(() {
-      pontos +=2;
-    });
-  }
-
-  void cestaDe3() {
-    setState(() {
-      pontos +=3;
+      pontos += quantidade;
     });
   }
 
@@ -67,15 +55,15 @@ class _ContadorState extends State<Contador> {
             SizedBox(height: 10,),
 
             // Botão de adicionar 1 ponto
-            AMyButton(aMyLabel: '1 ponto', onTapMy: lanceLivre, aMyColor: Colors.orange),
+            AMyButton(aMyLabel: '1 ponto', onTapMy: () { aumentarPontos(1); }, aMyColor: Colors.orange),
             SizedBox(height: 10),
 
             // Botão de adicionar 3 pontos
-            AMyButton(aMyLabel: '2 pontos', onTapMy: cestaComum, aMyColor: Colors.yellow),
+            AMyButton(aMyLabel: '2 pontos', onTapMy: () { aumentarPontos(2); }, aMyColor: Colors.yellow),
             SizedBox(height: 10,),
 
             // Botão de zerar
-            AMyButton(aMyLabel: '3 pontos', onTapMy: cestaDe3, aMyColor: Colors.green),
+            AMyButton(aMyLabel: '3 pontos', onTapMy: () { aumentarPontos(3);}, aMyColor: Colors.green),
             SizedBox(height: 10,),
 
             // botão de zerar
