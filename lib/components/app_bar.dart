@@ -7,14 +7,11 @@ class MyAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: const Text(
-        'Pontuação ',
+        'Placar de basquete',
       ),
     );
   }
 
   @override
-  // TODO: implement preferredSize
-  Size get preferredSize => throw UnimplementedError();
-
-    //Size get PreferredSize => const Size.fromHeight(35.0);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
