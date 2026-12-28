@@ -1,3 +1,5 @@
+import 'package:geolocator/geolocator.dart';
+import 'package:app01_sem2/helpers/loc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:app01_sem2/pages/home.dart';
 import 'package:app01_sem2/themes/dark_theme.dart';
@@ -26,6 +28,8 @@ class _PlacarState extends State<Placar> {
 
   @override
   Widget build(BuildContext context) {
+    print(getCurrentLocation());
+
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: lightTheme,
